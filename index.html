@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forever my Valentine 💖</title>
+    <!-- Google Fonts for a romantic touch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for cute heart icons (optional) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(145deg, #ffb6c1 0%, #ff4d6d 100%);
+        font-family: "Montserrat", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow-x: hidden;
+        padding: 1rem;
+      }
+
+      /* floating hearts background */
+      .hearts-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.5);
+        user-select: none;
+        animation: float 8s linear infinite;
+        bottom: -10vh;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* main card */
+      .valentine-card {
+        position: relative;
+        z-index: 10;
+        max-width: 700px;
+        width: 100%;
+        background: rgba(255, 250, 240, 0.85);
+        backdrop-filter: blur(8px);
+        border-radius: 50px 20px 50px 20px;
+        box-shadow:
+          0 30px 50px rgba(128, 0, 64, 0.3),
+          0 0 0 4px #fff3f9 inset;
+        padding: 2.5rem 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid #ffd9e6;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 3.2rem;
+        color: #b30047;
+        margin-bottom: 0.5rem;
+        text-shadow: 3px 3px 0 #ffc2d9;
+        letter-spacing: 1px;
+      }
+
+      .romantic-phrase {
+        font-size: 1.5rem;
+        color: #a13d5f;
+        margin-bottom: 2rem;
+        font-weight: 300;
+        background: #ffe9f0d0;
+        padding: 0.8rem 1.2rem;
+        border-radius: 40px 10px 40px 10px;
+        display: inline-block;
+        box-shadow: 0 5px 0 #ff99bb;
+        font-style: italic;
+      }
+
+      .question {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #660033;
+        margin: 1.8rem 0 1.2rem;
+        background: #ffd9e6b0;
+        padding: 0.5rem 1.5rem;
+        border-radius: 60px;
+        display: inline-block;
+        border: 2px dashed #ff4d6d;
+      }
+
+      .button-container {
+        position: relative;
+        min-height: 120px;
+        width: 100%;
+        margin: 2rem 0 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .yes-btn {
+        background: #ff4d6d;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+        padding: 1rem 2.5rem;
+        border-radius: 60px 10px 60px 10px;
+        cursor: pointer;
+        box-shadow:
+          0 12px 0 #a10022,
+          0 4px 20px rgba(255, 0, 76, 0.5);
+        transition: all 0.1s ease;
+        font-family: "Dancing Script", cursive;
+        letter-spacing: 2px;
+        border: 3px solid #fff0f5;
+        transform: rotate(-1deg);
+        z-index: 15;
+        margin-right: 2rem;
+      }
+
+      .yes-btn:hover {
+        transform: scale(1.05) rotate(0deg);
+        background: #ff3355;
+        box-shadow:
+          0 8px 0 #a10022,
+          0 6px 25px #ff99bb;
+      }
+
+      .yes-btn:active {
+        transform: translateY(6px);
+        box-shadow:
+          0 6px 0 #a10022,
+          0 4px 15px #ff99bb;
+      }
+
+      .no-btn {
+        position: absolute;
+        background: #444;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+        padding: 1rem 2rem;
+        border-radius: 10px 60px 10px 60px;
+        border: 3px solid #ffccd5;
+        box-shadow:
+          0 8px 0 #222,
+          0 4px 15px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: "Dancing Script", cursive;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        left: 60%;
+        top: 20px;
+        z-index: 20;
+        opacity: 0.9;
+      }
+
+      .no-btn:hover {
+        background: #555;
+      }
+
+      /* playful message area */
+      .tease-message {
+        font-size: 1.2rem;
+        color: #cc3f6e;
+        margin: 1rem 0 0;
+        min-height: 3rem;
+        font-weight: 500;
+        background: #ffe2ed;
+        padding: 0.7rem;
+        border-radius: 30px;
+        border: 1px solid #ff9ebb;
+        transition: all 0.3s;
+      }
+
+      .hidden-message {
+        display: none;
+        font-size: 2.5rem;
+        color: #b30047;
+        background: #fff0f5e6;
+        padding: 2rem;
+        border-radius: 50px 20px;
+        margin-top: 2rem;
+        border: 4px dotted #ff6f91;
+        font-family: "Dancing Script", cursive;
+      }
+
+      .hidden-message i {
+        font-size: 4rem;
+        color: #ff3366;
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .hidden-message.show {
+        display: block;
+      }
+
+      .footer-heart {
+        margin-top: 2rem;
+        font-size: 2rem;
+        color: #ff4d6d;
+        letter-spacing: 8px;
+      }
+
+      /* responsive */
+      @media (max-width: 550px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .question {
+          font-size: 1.5rem;
+        }
+        .yes-btn {
+          font-size: 1.6rem;
+          padding: 0.8rem 1.5rem;
+        }
+        .no-btn {
+          font-size: 1.6rem;
+          padding: 0.8rem 1.2rem;
+        }
+        .button-container {
+          min-height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- main content -->
+    <div class="valentine-card" id="valentineCard">
+      <div id="mainContent">
+        <h1>
+          <i class="fas fa-heart" style="color: #ff4d6d"></i> My forever love
+          <i class="fas fa-heart" style="color: #ff4d6d"></i>
+        </h1>
+        <div class="romantic-phrase" id="romanticPhrase">
+          "You are the reason I believe in forever."
+        </div>
+        <div class="question">💘 Will you be my Valentine forever? 💘</div>
+
+        <!-- button area with moving No -->
+        <div class="button-container" id="btnContainer">
+          <button class="yes-btn" id="yesBtn">
+            <i class="fas fa-check-circle"></i> Yes!
+            <i class="fas fa-heart"></i>
+          </button>
+          <button class="no-btn" id="noBtn">
+            <i class="fas fa-times-circle"></i> No
+          </button>
+        </div>
+
+        <!-- small tease area -->
+        <div class="tease-message" id="teaseMsg">
+          (The "No" button is a little shy 💞)
+        </div>
+      </div>
+
+      <!-- hidden success message (shown after Yes) -->
+      <div id="successMessage" class="hidden-message">
+        <i class="fas fa-heartbeat"></i>
+        💖 Yay! You've made me the happiest! 💖<br />
+        <span style="font-size: 1.8rem">Forever starts now... 🥰</span>
+        <div style="font-size: 3rem; margin-top: 1rem">❤️❤️❤️</div>
+      </div>
+
+      <div class="footer-heart">
+        <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // --- Floating hearts generator (romantic element) ---
+        const heartsBg = document.getElementById("heartsBg");
+        const heartSymbols = [
+          "❤️",
+          "🧡",
+          "💖",
+          "💘",
+          "💝",
+          "💗",
+          "💓",
+          "❣️",
+          "💕",
+          "💞",
+        ];
+        for (let i = 0; i < 25; i++) {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.animationDuration = 5 + Math.random() * 10 + "s";
+          heart.style.animationDelay = Math.random() * 5 + "s";
+          heart.style.fontSize = 1 + Math.random() * 2.5 + "rem";
+          heart.innerText =
+            heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heartsBg.appendChild(heart);
+        }
+
+        // --- DOM elements ---
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const btnContainer = document.getElementById("btnContainer");
+        const mainContent = document.getElementById("mainContent");
+        const successMsg = document.getElementById("successMessage");
+        const teaseMsg = document.getElementById("teaseMsg");
+        const romanticPhrase = document.getElementById("romanticPhrase");
+
+        // Array of romantic phrases to rotate (optional)
+        const phrases = [
+          "“You are my today and all of my tomorrows.”",
+          "“I love you more than all the stars.”",
+          "“Every love story is beautiful, but ours is my favorite.”",
+          "“You’re the peanut butter to my jelly.”",
+          "“I knew I loved you before I met you.”",
+          "“Forever is a long time, but I wouldn't mind spending it with you.”",
+          "“You make my heart smile.”",
+          "“I am yours, don’t give myself back to me.”",
+        ];
+        // change phrase every 6 seconds
+        setInterval(() => {
+          const randomIndex = Math.floor(Math.random() * phrases.length);
+          romanticPhrase.innerText = phrases[randomIndex];
+        }, 6000);
+
+        // --- Function to move the No button randomly inside the container ---
+        function moveNoButton() {
+          const containerRect = btnContainer.getBoundingClientRect();
+          const noRect = noBtn.getBoundingClientRect();
+
+          // button width/height including margin? we'll use offsetWidth/Height (includes padding, border)
+          const btnWidth = noBtn.offsetWidth;
+          const btnHeight = noBtn.offsetHeight;
+
+          // Max positions relative to container (0 to container width/height minus button size)
+          // But we need to consider any existing padding. container padding is included in clientWidth/Height?
+          // Using container.clientWidth gives inner width including padding. We'll use that.
+          const maxLeft = Math.max(0, btnContainer.clientWidth - btnWidth);
+          const maxTop = Math.max(0, btnContainer.clientHeight - btnHeight);
+
+          // generate random coordinates within bounds
+          let newLeft = Math.random() * maxLeft;
+          let newTop = Math.random() * maxTop;
+
+          // Ensure the button stays fully inside the container (client area)
+          // Also prevent overlapping with yes button? Not necessary, but let's add a tiny nudge to avoid covering yes completely if possible.
+          // But we'll just set the position.
+          noBtn.style.left = newLeft + "px";
+          noBtn.style.top = newTop + "px";
+
+          // Optional: add a playful tease message when it moves
+          teaseMsg.innerText = "😜 Nice try! You can only say YES!";
+          teaseMsg.style.background = "#ffe9f0";
+        }
+
+        // --- Initial random position for No button ---
+        function initNoButtonPosition() {
+          // ensure container dimensions ready
+          // force reflow
+          btnContainer.style.position = "relative";
+          noBtn.style.position = "absolute";
+          noBtn.style.left = "auto";
+          noBtn.style.right = "auto";
+          moveNoButton();
+        }
+
+        // call after a tiny delay to let layout settle
+        window.addEventListener("load", function () {
+          initNoButtonPosition();
+        });
+        // also on resize, reposition so it stays within new bounds
+        window.addEventListener("resize", function () {
+          moveNoButton();
+        });
+
+        // --- Event listeners to make No button elusive ---
+        noBtn.addEventListener("mouseenter", function (e) {
+          e.preventDefault();
+          moveNoButton();
+        });
+
+        // For mobile: move on touch start so they can't tap it
+        noBtn.addEventListener("touchstart", function (e) {
+          e.preventDefault();
+          moveNoButton();
+          teaseMsg.innerText = "Hehe, no tapping 'No'! 💕";
+        });
+
+        // In case they actually click the No button (maybe with keyboard or insanely fast)
+        noBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          // Show playful message and move again
+          teaseMsg.innerHTML = "😘 You know you want to say YES! Try again!";
+          moveNoButton();
+        });
+
+        // --- Yes button click -> show forever message ---
+        yesBtn.addEventListener("click", function () {
+          // hide main content (question, buttons, tease)
+          mainContent.style.display = "none";
+          // show success message
+          successMsg.classList.add("show");
+          // also hide footer hearts? keep them
+          // add a sweet touch to background
+          document.body.style.background =
+            "linear-gradient(145deg, #ffb3c6, #ff6f91)";
+          // remove the no button from layout? it's hidden with mainContent
+        });
+
+        // Optional: If they hover near yes, a romantic tease
+        yesBtn.addEventListener("mouseenter", function () {
+          teaseMsg.innerText = "Best decision ever! 💖 Click it!";
+        });
+
+        yesBtn.addEventListener("mouseleave", function () {
+          teaseMsg.innerText = '(The "No" button is a little shy 💞)';
+        });
+
+        // Additional protection: disable right click on no button to prevent context menu (keeps game smooth)
+        noBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        // Also move the button if it somehow gets focused and moved with keyboard (optional)
+        noBtn.addEventListener("focus", function () {
+          // move away when focused to prevent keyboard selection
+          moveNoButton();
+          noBtn.blur(); // remove focus so it doesn't stay highlighted
+        });
+
+        // keep it playful: if they try to click on container near no, maybe move? but only no triggers.
+      })();
+    </script>
+  </body>
+</html>
